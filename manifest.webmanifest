@@ -1,0 +1,13 @@
+{
+  "name": "DEVIL MODE",
+  "short_name": "DEVIL MODE",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#090107",
+  "theme_color": "#090107",
+  "icons": [
+    {"src":"index.icon.png","sizes":"128x128","type":"image/png","purpose":"any"},
+    {"src":"index.apple-touch-icon.png","sizes":"180x180","type":"image/png","purpose":"any"}
+  ]
+}

@@ -1,0 +1,25 @@
+# Release notes
+
+**Build date:** 2026-12-11  
+**Status:** Local release candidate; not published.
+
+## Audit build
+
+- Godot 4.3 stable Web release export, Compatibility renderer, threads and extension support disabled.
+- Fixed runtime parsing of the tracking hazard.
+- Fixed save reload so JSON integer-valued fields (currency, score, streak, progression) are retained, and malformed
+  saves are not silently replaced.
+- Fixed Play Again to restart the selected mode instead of returning to the main menu.
+- Updated in-game privacy text to state that the Web build has no audio playback, ads, or Web payments.
+- Added a direct in-game route to the full player privacy notice.
+- Versioned service-worker cache to the final WASM/PCK hashes.
+- Added script-load and save numeric round-trip checks to the core test script.
+
+## Known limitations
+
+- Not published or verified on a public host.
+- No physical iPhone/Safari testing.
+- No game audio, advertising provider, Web purchase provider, or payment processing.
+- Devil Mode and the full progression/unlock route have not been fully QA-tested.
+
+See [PRODUCTION_SIGNOFF.md](./PRODUCTION_SIGNOFF.md) for the release verdict.
