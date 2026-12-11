@@ -3,15 +3,17 @@
 This folder contains a Godot 4.3 Web **release-template** export and is the fallback because its WASM exceeds
 Cloudflare Pages' 25 MiB per-file upload limit.
 
-## Publish using GitHub Pages
+## GitHub Pages deployment
 
-1. Create an empty GitHub repository you control. The WASM is 33.74 MiB, under GitHub's 100 MiB regular Git file limit.
-2. From this folder, run `git remote add origin https://github.com/<YOUR-USERNAME>/devil-mode.git` and
-   `git push -u origin main`. Do not use GitHub's browser file uploader.
-3. Open repository **Settings > Pages**.
-4. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/(root)`, then Save.
-5. Wait for the deployment to finish and open the URL shown in Settings > Pages.
-6. Verify the root page and `/index.js`, `/index.wasm`, `/index.pck`, `/manifest.webmanifest`, and `/sw.js`.
+Repository: [VivekSBharadwaj-WIKI/devil-mode](https://github.com/VivekSBharadwaj-WIKI/devil-mode).
+The published site is [https://viveksbharadwaj-wiki.github.io/devil-mode/](https://viveksbharadwaj-wiki.github.io/devil-mode/).
+This local candidate is not live until its commit is pushed and the Pages deployment completes.
+
+1. Review `git status` from this folder and commit the tested package changes.
+2. Push the existing `main` branch with `git push origin main`. Do not use GitHub's browser file uploader.
+3. Check the repository's **Actions** tab for a successful Pages deployment.
+4. Open repository **Settings > Pages** and confirm deployment from `main` and `/(root)`.
+5. Verify the root page and `/index.js`, `/index.wasm`, `/index.pck`, `/manifest.webmanifest`, and `/sw.js`.
 
 GitHub Pages is static HTTPS hosting and does not apply Cloudflare `_headers` configuration. Confirm the live
 `.wasm` response uses `application/wasm` and the PCK is served as a binary resource after deployment. `.nojekyll`
@@ -21,17 +23,28 @@ Game resource URLs and the service worker are relative, so a repository project-
 
 ## Cache and updates
 
-`sw.js` uses `devil-mode-cache-fe5cebc59075-846855c6d8b3`, based on the release WASM and PCK SHA-256 prefixes.
-On install it precaches the shell, JavaScript, WASM, PCK, worklet, icons, manifest, and privacy notice. Same-origin
-requests use a cache-first strategy; successful misses are cached for later offline use. A new export with updated
-WASM/PCK hashes gets a new cache, and activation removes only earlier `devil-mode-cache-*` caches. Unrelated caches
-on the shared origin are preserved.
+`sw.js` uses `devil-mode-cache-fe5cebc59075-da140f548a09-r3`, based on the release WASM/PCK SHA-256 prefixes and a
+cache revision. On install it precaches the shell, JavaScript, WASM, PCK, worklet, icons, manifest, and privacy
+notice. Same-origin requests use a cache-first strategy; successful misses are cached for later offline use. The
+network response is cloned before being returned to the game, and cache-write failures do not block that response.
+A new export gets a new cache key; activation removes only earlier `devil-mode-cache-*` caches. Unrelated caches on
+the shared origin are preserved.
 
-Offline cache population and an offline page/game startup were verified in the local browser. Physical iPhone
-offline behavior has not been tested.
+First install, repeat visit, and online reload were verified on the final local candidate. Offline reload was verified
+on the preceding local export; the final cache version also passed an offline-cache fallback simulation and a
+failed-cache-write simulation. Physical iPhone offline behavior has not been tested.
 
-For each new export, compute new WASM and PCK SHA-256 prefixes and update the cache constant in `sw.js`. The shell requests
-service-worker updates with `updateViaCache: "none"` and calls `registration.update()`.
+For each new export, compute new WASM and PCK SHA-256 prefixes and update the cache constant in `sw.js`. Increment
+the revision when changing cache behavior without changing either binary. The shell requests service-worker updates
+with `updateViaCache: "none"` and calls `registration.update()`.
+
+## Responsive layout
+
+The Godot canvas retains its 540 x 960 logical portrait size and is fitted uniformly inside a centered 9:16 frame,
+up to 720 x 1280. The HTML shell, not Godot's window-resize policy, controls the displayed canvas size; this avoids
+desktop clipping while preserving input coordinates and the mobile portrait layout. Local exported-build checks
+covered 1366 x 768, 1920 x 1080, 1280 x 800, and a 390 x 844 mobile-sized viewport. No physical iPhone test has
+been performed.
 
 ## iPhone Safari
 
@@ -42,7 +55,8 @@ service-worker updates with `updateViaCache: "none"` and calls `registration.upd
 - Use Safari Share > Add to Home Screen to install.
 - Offline mode requires a successful first online load and sufficient device storage.
 
-No public URL exists until a repository owner publishes this folder.
+The public URL currently hosts the previously pushed commit; verify the new build only after its Pages workflow
+finishes. Physical iPhone Safari testing is still pending.
 
 ## Audit documents
 

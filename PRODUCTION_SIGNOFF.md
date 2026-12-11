@@ -1,7 +1,7 @@
 # Production sign-off
 
 **Audit date:** 2026-12-11  
-**Build:** Godot 4.3 stable Web release; WASM SHA-256 `FE5CEBC590758C10BC4469BE5A591E28EDBDE5EC8F458F21BAEB83DB50D028B9`; PCK SHA-256 `846855C6D8B32D0696D04FC7385E89F09CC9B68251D4F3956F5AAC5E407B7444`.
+**Build:** Godot 4.3 stable Web release; WASM SHA-256 `FE5CEBC590758C10BC4469BE5A591E28EDBDE5EC8F458F21BAEB83DB50D028B9`; PCK SHA-256 `DA140F548A09A0A7B7BCE345D91D4B7E3D1D1F8A0BE0DD1B029C2D051A1F5EDE`.
 
 ## Final verdict
 
@@ -11,9 +11,11 @@
 
 - The local package builds and passes headless parse/core checks. A local browser at 390 x 844 loads WebGL 2 and
   completed targeted Normal Mode/game-over/restart and save-reload checks without observed browser errors. The
-  service worker precached the runtime and a local offline reload reached the game canvas.
-- The package has not been published. There is no GitHub repository URL, Pages deployment status, or public URL to
-  test.
+  service worker precached the runtime; offline reload reached the canvas on the preceding local export.
+- The candidate export also passed service-worker cache failure isolation and responsive-frame checks across
+  desktop dimensions (1280 x 800, 1366 x 768, and 1920 x 1080) plus a 390 x 844 mobile-sized viewport.
+- The repository and Pages site exist, but this candidate has not yet been pushed. The public site still needs
+  verification against this candidate after the Pages deployment completes.
 - No physical iPhone/Safari test was performed.
 - Devil Mode gameplay, the progression unlock route, and broader device/game QA remain incomplete.
 - Audio playback is absent. Ads, purchases, and payment processing are not integrated.
@@ -35,7 +37,7 @@ test is not a public deployment test.
 ## Manual actions required
 
 1. Complete runtime license/third-party notices review.
-2. Create and authorize a GitHub repository, push the local `main` branch, and enable Pages.
+2. Push the tested local `main` branch to the existing repository and verify the Pages deployment.
 3. Run public URL/network/MIME/cache tests.
 4. Run physical iPhone Safari and complete gameplay/progression QA, including Devil Mode.
 5. Resolve any findings and update the sign-off before announcement.

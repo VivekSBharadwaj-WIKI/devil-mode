@@ -8,7 +8,10 @@
 - [x] Core tests and headless parse passed.
 - [x] Package resource references and project-subpath-relative paths checked.
 - [x] Service-worker installation cache contains the runtime JS, WASM, PCK, worklet, shell, icons, manifest, and privacy notice.
-- [x] Offline page navigation and game startup from the populated cache tested locally.
+- [x] Offline page navigation and game startup from the populated cache tested on the preceding local export.
+- [x] Final service-worker first install, repeat visit, online reload, offline-cache fallback simulation, and
+  cache-write failure isolation tested.
+- [x] Responsive exported canvas measured at 1280 x 800, 1366 x 768, 1920 x 1080, and 390 x 844.
 - [x] Thread support disabled; no cross-origin isolation headers required.
 - [ ] Complete review of all Godot/runtime third-party license notices.
 
@@ -16,8 +19,9 @@
 
 - [x] Deployment-only folder prepared at `DEVIL_MODE/web_github_pages/`.
 - [x] WASM is a normal file under 100 MiB (not an LFS pointer).
-- [ ] Create an empty GitHub repository and add it as the remote.
-- [ ] Push `main` and enable GitHub Pages from `main` / `/(root)`.
+- [x] Existing `VivekSBharadwaj-WIKI/devil-mode` repository is configured as `origin`; remote `main` matches the
+  prior local release commit.
+- [ ] Push the tested `main` candidate and confirm GitHub Pages uses `main` / `/(root)`.
 - [ ] Verify deployment status and record the actual public URL.
 - [ ] Verify the live WASM MIME type, PCK, JavaScript, manifest, and all resource responses.
 - [ ] Verify cache/update behavior on the public host and from a project-site subpath.

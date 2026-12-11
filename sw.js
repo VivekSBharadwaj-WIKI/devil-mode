@@ -1,4 +1,4 @@
-const CACHE = "devil-mode-cache-fe5cebc59075-846855c6d8b3";
+const CACHE = "devil-mode-cache-fe5cebc59075-da140f548a09-r3";
 const CORE = [
 	"./",
 	"./index.js",
@@ -13,8 +13,11 @@ const CORE = [
 ];
 
 self.addEventListener("install", event => {
-	event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
-	self.skipWaiting();
+	event.waitUntil(
+		caches.open(CACHE)
+			.then(cache => cache.addAll(CORE))
+			.then(() => self.skipWaiting())
+	);
 });
 
 self.addEventListener("activate", event => {
@@ -22,30 +25,40 @@ self.addEventListener("activate", event => {
 		caches.keys().then(keys => Promise.all(
 			keys.filter(key => key.startsWith("devil-mode-cache-") && key !== CACHE)
 				.map(key => caches.delete(key))
-		))
+		)).then(() => self.clients.claim())
 	);
-	self.clients.claim();
 });
+
+async function getResponse(request) {
+	try {
+		const cache = await caches.open(CACHE);
+		const cached = await cache.match(request);
+		if (cached) return {response: cached, cacheResponse: null};
+	} catch (error) {
+		console.warn("DEVIL MODE cache lookup failed; using network:", error);
+	}
+
+	const response = await fetch(new Request(request, {cache: "no-cache"}));
+	return {
+		response,
+		cacheResponse: response.ok ? response.clone() : null,
+	};
+}
 
 self.addEventListener("fetch", event => {
 	if (event.request.method !== "GET") return;
 	const request = event.request;
 	if (new URL(request.url).origin !== self.location.origin) return;
 
-	const responsePromise = caches.open(CACHE).then(cache =>
-		cache.match(request).then(cached => cached
-			? {response: cached, fromCache: true}
-			: fetch(new Request(request, {cache: "no-cache"})).then(response =>
-				({response, fromCache: false})
-			)
-		)
-	);
+	const responsePromise = getResponse(request);
 	event.respondWith(responsePromise.then(result => result.response));
-	event.waitUntil(responsePromise.then(result => {
-		if (!result.fromCache && result.response.ok) {
-			return caches.open(CACHE).then(cache =>
-				cache.put(request, result.response.clone())
-			);
+	event.waitUntil(responsePromise.then(async result => {
+		if (!result.cacheResponse) return;
+		try {
+			const cache = await caches.open(CACHE);
+			await cache.put(request, result.cacheResponse);
+		} catch (error) {
+			console.warn("DEVIL MODE cache update failed; game response is unaffected:", error);
 		}
-	}).catch(error => console.warn("DEVIL MODE cache update failed:", error)));
+	}).catch(error => console.warn("DEVIL MODE request failed:", error)));
 });

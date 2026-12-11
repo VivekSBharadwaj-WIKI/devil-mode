@@ -1,7 +1,7 @@
 # Release notes
 
 **Build date:** 2026-12-11  
-**Status:** Local release candidate; not published.
+**Status:** Local release candidate; this revision is not live yet (the Pages URL currently serves the prior commit).
 
 ## Audit build
 
@@ -14,7 +14,15 @@
 - Added a direct in-game route to the full player privacy notice.
 - Versioned service-worker cache to the final WASM/PCK hashes; precaches the full runtime and uses cache-first
   fallback for same-origin assets. Local offline startup was verified.
+- Fixed service-worker response cloning by cloning the successful network response before returning it; cache-write
+  failures are logged without disrupting the game response. First install, repeat visit, and online reload passed
+  on the final candidate; offline reload passed on the preceding local export, and the final worker's offline-cache
+  fallback and cache-write failure isolation were simulated.
+- Fixed desktop canvas clipping by keeping the logical 540 x 960 canvas inside a centered, aspect-preserving frame.
+  Checked 1366 x 768, 1920 x 1080, 1280 x 800, and 390 x 844 browser viewports.
 - Added script-load and save numeric round-trip checks to the core test script.
+- Excluded generated Web deployment packages from the next export's PCK; the clean candidate was re-exported and
+  verified to load and reach gameplay.
 
 ## Known limitations
 

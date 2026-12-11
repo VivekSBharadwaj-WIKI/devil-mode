@@ -12,7 +12,14 @@
 	<style>
 		html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#090107; touch-action:none; }
 		body { display:flex; align-items:center; justify-content:center; font-family:Arial,sans-serif; color:#fff; }
-		#shell { position:relative; width:100%; height:100%; max-width:540px; background:#090107; overflow:hidden; }
+		#shell {
+			position:relative;
+			flex:none;
+			width:min(720px,100vw,56.25vh);
+			height:min(1280px,100vh,177.7778vw);
+			background:#090107;
+			overflow:hidden;
+		}
 		canvas { display:block; width:100%; height:100%; object-fit:contain; background:#090107; }
 		#loading { position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(circle,#2a0715,#090107 70%); transition:opacity .35s; }
 		.logo { font-size:clamp(42px,12vw,68px); font-weight:900; letter-spacing:.08em; text-shadow:0 0 24px #ff234f; }
@@ -24,6 +31,9 @@
 		@keyframes load { 0%{transform:translateX(-100%)} 100%{transform:translateX(270%)} }
 		@media (orientation:landscape) and (max-height:600px) { #orientation { display:flex; } }
 		@media (prefers-reduced-motion:reduce) { .bar i { animation:none; width:70%; } }
+		@supports (height:100dvh) {
+			#shell { width:min(720px,100dvw,56.25dvh); height:min(1280px,100dvh,177.7778dvw); }
+		}
 	</style>
 	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -31,7 +41,7 @@
 </head>
 <body>
 	<div id="shell">
-		<canvas id="canvas"></canvas>
+		<canvas id="canvas" width="540" height="960"></canvas>
 		<div id="loading">
 			<div class="logo">DEVIL <span>MODE</span></div>
 			<div class="bar"><i></i></div>
@@ -43,8 +53,9 @@
 	<script>
 		const loading = document.getElementById("loading");
 		const status = document.getElementById("status");
-		const config = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":145920,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
-		const engine = new Engine(config);
+		const engineConfig = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":81904,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+		engineConfig.ensureCrossOriginIsolationHeaders = false;
+		const engine = new Engine(engineConfig);
 		function setStatus(text, progress) {
 			status.textContent = text;
 			if (progress === 1) {
@@ -53,6 +64,7 @@
 			}
 		}
 		engine.startGame({
+			canvasResizePolicy: 0,
 			onProgress: function(current, total) {
 				if (total > 0) setStatus("Loading " + Math.round(current / total * 100) + "%", current / total);
 			}
@@ -66,9 +78,9 @@
 		}, {passive:true});
 		if ("serviceWorker" in navigator) {
 			window.addEventListener("load", function() {
-				navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"}).then(function(registration) {
-					registration.update().catch(function() {});
-				}).catch(function() {});
+				navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"})
+					.then(registration => registration.update())
+					.catch(error => console.warn("Service worker update failed; game continues online:", error));
 			});
 		}
 	</script>

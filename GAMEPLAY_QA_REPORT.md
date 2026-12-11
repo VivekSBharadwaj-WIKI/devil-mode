@@ -1,7 +1,8 @@
 # Gameplay QA report
 
 **Date:** 2026-12-11  
-**Test surface:** Local HTTP server, integrated browser, 390 x 844 viewport. This is not a public-host or iPhone test.
+**Test surface:** Local HTTP server, integrated browser, desktop viewports and a 390 x 844 mobile-sized viewport.
+This is not a public-host or physical iPhone test.
 
 ## Passed
 
@@ -17,6 +18,13 @@
 - With the browser network explicitly offline, a page reload loaded the game shell and reached the WebGL canvas
   from Cache Storage without console errors or failed requests. This is a local desktop-browser test, not an iPhone
   Safari test.
+- Service-worker first install, repeat visit, and online reload completed on the final exported candidate. Offline
+  reload reached the canvas on the preceding local export; the final worker version passed offline-cache fallback
+  and cache-write failure simulations.
+- Desktop frame/canvas measurements matched at 1366 x 768 (432 x 768), 1920 x 1080 (607.5 x 1080), and
+  1280 x 800 (450 x 800). The Normal Mode menu and gameplay rendered at 1280 x 800; gameplay was also reached at
+  1366 x 768 and 1920 x 1080. The 390 x 844 viewport retained a centered 9:16 frame and reached gameplay.
+- No page errors, console errors, or failed requests were observed during these responsive-layout checks.
 - The in-game privacy menu opened `PLAYER_PRIVACY_NOTICE.md` on the same origin.
 
 ## Not tested or incomplete
@@ -30,8 +38,8 @@
   device testing.
 - No actual audio assets or playback functions exist in this build; audio behavior could not be validated.
 - Extended offline gameplay and physical iPhone Safari offline behavior were not tested.
-- No live GitHub Pages deployment exists, so public resource delivery, MIME types, service-worker updates, and
-  public-host errors remain unverified.
+- The new candidate has not yet been deployed. Public resource delivery, MIME types, service-worker updates, and
+  public-host errors remain unverified for this build.
 
 The first audit pass found a save deserialization bug and a broken Play Again action. Both were fixed, rebuilt, and
 retested locally. This report does not certify full gameplay QA.
