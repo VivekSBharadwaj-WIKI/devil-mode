@@ -14,15 +14,15 @@
   service worker precached the runtime; offline reload reached the canvas on the preceding local export.
 - The candidate export also passed service-worker cache failure isolation and responsive-frame checks across
   desktop dimensions (1280 x 800, 1366 x 768, and 1920 x 1080) plus a 390 x 844 mobile-sized viewport.
-- Commit `9ea1f2e` deployed successfully, but public testing found the r3 worker serving stale cached HTML/PCK.
-  The r4 cache-busting fix passed local installation checks and still needs deployment and public verification.
+- Commit `612f69c` deployed successfully. Public testing confirmed r4 replaced stale r3 cached HTML/PCK, the
+  deployed WASM/PCK hashes match the package, and Normal Mode runs without observed console or request errors.
 - No physical iPhone/Safari test was performed.
 - Devil Mode gameplay, the progression unlock route, and broader device/game QA remain incomplete.
 - Audio playback is absent. Ads, purchases, and payment processing are not integrated.
 - Full runtime third-party license verification is incomplete.
 
-The local candidate is suitable for continued internal validation, not public release approval. A localhost browser
-test is not a public deployment test.
+The deployment has passed a public-browser smoke test, but it is suitable only for continued public testing, not
+public release approval. Physical iPhone/Safari testing and broader gameplay/legal review are still outstanding.
 
 ## Monetization status
 
@@ -36,8 +36,6 @@ test is not a public deployment test.
 
 ## Manual actions required
 
-1. Complete runtime license/third-party notices review.
-2. Push the tested local `main` branch to the existing repository and verify the Pages deployment.
-3. Run public URL/network/MIME/cache tests.
-4. Run physical iPhone Safari and complete gameplay/progression QA, including Devil Mode.
-5. Resolve any findings and update the sign-off before announcement.
+1. Run physical iPhone Safari and complete gameplay/progression QA, including Devil Mode.
+2. Complete runtime license/third-party notices review.
+3. Resolve any findings and update the sign-off before announcing a public release.

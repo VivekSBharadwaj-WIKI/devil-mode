@@ -4,17 +4,16 @@
 
 ## Release blockers
 
-1. **Public cache update pending.** Pages deployed commit `9ea1f2e`, but its r3 service worker cached stale HTML/PCK.
-   The r4 cache-busting worker is locally verified but still needs to be pushed and tested at the public URL.
-2. **No physical Safari validation.** The game was locally tested in an integrated browser at 390 x 844. Godot's
+1. **No physical Safari validation.** The game was tested in desktop browsers, including a 390 x 844 viewport, but
+   Godot's
    WebGL 2 compatibility and Safari-specific behavior still require testing on the supported iPhone/iOS matrix.
-3. **No implemented audio.** `AudioManager` sound methods are stubs and there are no audio files. The web interaction
+2. **No implemented audio.** `AudioManager` sound methods are stubs and there are no audio files. The web interaction
    only unmutes the audio bus; it does not provide game sounds.
-4. **No web monetization.** There is no banner, interstitial, or rewarded-ad provider, no web billing SDK, and no
+3. **No web monetization.** There is no banner, interstitial, or rewarded-ad provider, no web billing SDK, and no
    payment processor. Shop premium buttons cannot complete purchases. Do not market or enable these as working.
-5. **Incomplete game QA.** Devil Mode gameplay, the Normal-to-Devil unlock route, all menus/shop paths, longer
+4. **Incomplete game QA.** Devil Mode gameplay, the Normal-to-Devil unlock route, all menus/shop paths, longer
    sessions, and device performance have not been comprehensively tested.
-6. **License review incomplete.** The project contains procedural visuals and no imported audio/font assets, but the
+5. **License review incomplete.** The project contains procedural visuals and no imported audio/font assets, but the
    full notice obligations for the Godot 4.3 engine and any compiled third-party runtime components have not been
    independently reconciled into this package. See `THIRD_PARTY_NOTICES.md`.
 
@@ -26,10 +25,12 @@
 - Corrupt/unreadable save files are no longer silently overwritten with defaults.
 - Play Again previously reloaded the main menu scene; it now routes through the selected mode's start flow.
 - Web privacy copy no longer implies audio or active AdMob/Google Play Billing integrations.
+- r3 service-worker installation could cache stale same-URL assets; r4 now fetches versioned URLs and was verified
+  on the live Pages site.
 
 ## Remaining minor/operational cautions
 
-- GitHub Pages does not support custom `_headers`; confirm live `application/wasm` and PCK content types after deploy.
+- GitHub Pages does not support custom `_headers`; live WASM and PCK content types have been verified.
 - Browser storage can be cleared or evicted, and private browsing may not retain saves. Saves are local to the
   browser/device and have no cloud backup.
 - Daily reward streak edge cases and the wider progression/economy need dedicated QA.

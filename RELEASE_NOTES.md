@@ -1,7 +1,7 @@
 # Release notes
 
 **Build date:** 2026-12-11  
-**Status:** Local release candidate; this revision is not live yet (the Pages URL currently serves the prior commit).
+**Status:** Deployed to GitHub Pages at commit `612f69c`; public Normal Mode smoke test passed.
 
 ## Audit build
 
@@ -28,8 +28,8 @@
 
 ## Known limitations
 
-- The cache-busted r4 worker is locally verified but still needs to be pushed and validated against the public site.
-- No physical iPhone/Safari testing.
+- The public r4 worker replaced stale cached assets; public asset, MIME, cache-update, and Normal Mode checks passed.
+- Physical iPhone/Safari testing, Devil Mode progression, and full menu/shop QA remain incomplete.
 - No game audio, advertising provider, Web purchase provider, or payment processing.
 - Devil Mode and the full progression/unlock route have not been fully QA-tested.
 

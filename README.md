@@ -7,7 +7,10 @@ Cloudflare Pages' 25 MiB per-file upload limit.
 
 Repository: [VivekSBharadwaj-WIKI/devil-mode](https://github.com/VivekSBharadwaj-WIKI/devil-mode).
 The published site is [https://viveksbharadwaj-wiki.github.io/devil-mode/](https://viveksbharadwaj-wiki.github.io/devil-mode/).
-This local candidate is not live until its commit is pushed and the Pages deployment completes.
+Commit `612f69c` is live. Public testing confirmed that the r4 worker replaced stale r3 cached HTML/PCK and that
+Normal Mode loads from the project-site URL.
+
+For a future update:
 
 1. Review `git status` from this folder and commit the tested package changes.
 2. Push the existing `main` branch with `git push origin main`. Do not use GitHub's browser file uploader.
@@ -31,9 +34,9 @@ Install fetches use a versioned query and `cache: "reload"` to avoid stale same-
 store each response under its canonical URL. A new export gets a new cache key; activation removes only earlier
 `devil-mode-cache-*` caches. Unrelated caches on the shared origin are preserved.
 
-First install, repeat visit, and online reload were verified on the local r4 candidate. Offline reload was verified
-on the preceding local export; r4 also passed offline-cache fallback and failed-cache-write simulations. Physical
-iPhone offline behavior has not been tested.
+First install, repeat visit, and online reload were verified on the local r4 candidate. The public browser upgraded
+to r4 and retained only the r4 cache. Offline reload was verified on the preceding local export; r4 also passed
+offline-cache fallback and failed-cache-write simulations. Physical iPhone offline behavior has not been tested.
 
 For each new export, compute new WASM and PCK SHA-256 prefixes and update the cache constant in `sw.js`. Increment
 the revision when changing cache behavior without changing either binary. The shell requests service-worker updates
@@ -56,8 +59,9 @@ been performed.
 - Use Safari Share > Add to Home Screen to install.
 - Offline mode requires a successful first online load and sufficient device storage.
 
-Commit `9ea1f2e` is live, but public testing found its r3 worker cached stale HTML/PCK. The r4 cache-busted worker is
-locally verified and awaits deployment/public validation. Physical iPhone Safari testing is still pending.
+Commit `612f69c` is live and passed public asset, cache-update, MIME, and Normal Mode smoke checks. Physical iPhone
+Safari testing, Devil Mode progression QA, and full license review are still pending; audio and web monetization
+are not implemented.
 
 ## Audit documents
 

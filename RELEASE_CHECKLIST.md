@@ -19,12 +19,12 @@
 
 - [x] Deployment-only folder prepared at `DEVIL_MODE/web_github_pages/`.
 - [x] WASM is a normal file under 100 MiB (not an LFS pointer).
-- [x] Existing `VivekSBharadwaj-WIKI/devil-mode` repository is configured as `origin`; remote `main` matches the
-  prior local release commit.
+- [x] Existing `VivekSBharadwaj-WIKI/devil-mode` repository is configured as `origin`; the deployed `main` branch
+  contains commit `612f69c`.
 - [x] Push the initial tested candidate; Pages workflow succeeded for commit `9ea1f2e`.
 - [x] Confirm the public URL and live WASM/PCK MIME types and lengths.
-- [ ] Push the locally verified r4 cache-busted worker and verify Pages uses `main` / `/(root)`.
-- [ ] Verify updated public assets, cache/update behavior, and project-subpath loading.
+- [x] Push the r4 cache-busted worker; Pages workflow succeeded for commit `612f69c`.
+- [x] Verify updated public assets, cache/update behavior, and project-subpath loading.
 
 ## Game and devices
 
@@ -34,9 +34,9 @@
 - [x] Synthetic browser touch events moved the player.
 - [ ] Devil Mode gameplay and unlock progression.
 - [ ] Full shop, daily reward, achievement, pause/revive, and long-run QA.
-- [ ] Physical iPhone Safari testing, including touch/drag, rotation, audio policy, storage, and Add to Home Screen.
+- [ ] Physical iPhone Safari testing, including touch/drag, rotation, storage, and Add to Home Screen.
 - [ ] Physical iPhone Safari offline behavior.
-- [ ] Public-host browser QA after publication.
+- [x] Public-host browser QA for page loading and Normal Mode.
 
 ## Product and legal
 

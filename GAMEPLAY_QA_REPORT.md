@@ -1,8 +1,8 @@
 # Gameplay QA report
 
 **Date:** 2026-12-11  
-**Test surface:** Local HTTP server, integrated browser, desktop viewports and a 390 x 844 mobile-sized viewport.
-This is not a public-host or physical iPhone test.
+**Test surface:** Local HTTP server and integrated browser, plus limited public-host browser smoke testing. Desktop
+viewports and a 390 x 844 mobile-sized viewport were checked. No physical iPhone test was performed.
 
 ## Passed
 
@@ -41,8 +41,8 @@ This is not a public-host or physical iPhone test.
 - No actual audio assets or playback functions exist in this build; audio behavior could not be validated.
 - Extended offline gameplay and physical iPhone Safari offline behavior were not tested.
 - Public root and assets return HTTP 200; WASM is `application/wasm`, and PCK is `application/octet-stream`.
-  The r3 deployment served the old HTML/PCK from its stale worker cache. The locally verified r4 worker fix still
-  requires another deployment and repeat public gameplay/cache tests.
+  Public WASM/PCK downloads match the package hashes. The r4 worker replaced the stale r3 cache, and the public
+  browser loaded Normal Mode at 1280 x 800 without observed console errors or failed requests.
 
 The first audit pass found a save deserialization bug and a broken Play Again action. Both were fixed, rebuilt, and
 retested locally. This report does not certify full gameplay QA.
