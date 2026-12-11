@@ -4,8 +4,9 @@
 **Package:** `DEVIL_MODE/web_github_pages/`  
 **Repository:** [VivekSBharadwaj-WIKI/devil-mode](https://github.com/VivekSBharadwaj-WIKI/devil-mode)
 **Public URL:** [https://viveksbharadwaj-wiki.github.io/devil-mode/](https://viveksbharadwaj-wiki.github.io/devil-mode/)
-**Status:** The repository and Pages site exist. This tested candidate is not yet pushed; the live site still needs
-to be checked after deployment of this revision.
+**Status:** Commit `9ea1f2e` deployed successfully. Public testing found its r3 service-worker cache served stale
+HTML/PCK. The r4 cache-busting fix is locally verified but not yet pushed; it needs another Pages deployment and
+live verification.
 
 ## What was independently checked
 
@@ -23,12 +24,15 @@ to be checked after deployment of this revision.
   checks. A cache-write failure simulation confirmed the game response still resolves. Offline cache startup was
   separately verified on the preceding local export; this revision uses the same worker logic with an updated
   cache key.
+- The public browser was controlled by the r3 worker and returned a 3,938-byte cached shell and 145,920-byte PCK.
+  Cache-busted public asset requests returned the new 4,277-byte HTML and 81,904-byte PCK. Public HEAD checks
+  reported `application/wasm` for WASM and `application/octet-stream` for PCK.
 - The package's WASM is stored as a normal Git file; no Git LFS filter applies.
 
 ## Not verified
 
-- The updated candidate has not yet been pushed or deployed. Public asset responses, MIME types, cache-update
-  behavior, project-subpath loading, and browser gameplay must be checked after the Pages deployment completes.
+- The r4 worker has not yet been pushed or deployed. Repeat public browser loading, cache-update behavior,
+  project-subpath loading, and gameplay checks after its Pages deployment completes.
 - No physical iPhone or Safari session was performed. A 390 x 844 desktop-browser viewport is not a device test.
 - Devil Mode progression/unlock, comprehensive shop/menu coverage, long-run performance, and every gameplay edge
   case remain unverified.
@@ -40,8 +44,7 @@ response after deployment.
 
 ## Publish from Windows
 
-The local `origin` is already set to the repository above, and remote `main` currently matches the prior release
-commit. After the tested candidate is committed, run from this folder:
+The local `origin` is already set to the repository above. Commit and push the verified r4 follow-up from this folder:
 
 ```powershell
 git push origin main

@@ -16,7 +16,7 @@ Cloudflare Pages' 25 MiB dashboard upload limit. No features or engine modules w
 
 The PCK contains the tracking-hazard type fix, numeric save-load fix, accurate web privacy copy, and restart flow
 fix. `index.html` declares the exact PCK/WASM byte lengths. The service-worker cache key includes the WASM and PCK
-SHA-256 prefixes plus a behavior revision: `devil-mode-cache-fe5cebc59075-da140f548a09-r3`.
+SHA-256 prefixes plus a behavior revision: `devil-mode-cache-fe5cebc59075-da140f548a09-r4`.
 
 The earlier release-template size reduction compared with the debug deploy was measured before this final source
 update; see [EXPORT_REPORT.md](./EXPORT_REPORT.md) for template/optimization details. Binaryen optimization remains
@@ -29,16 +29,19 @@ used.
 - Core test script: passed, including compilation of all 15 project scripts and integer/float save round-trip checks.
 - Headless release export: passed.
 - Local HTTP browser load and normal-mode runtime smoke test: passed without console, page, or request failures.
-- The final candidate service worker precached the full runtime and passed first-install/repeat/online-reload tests.
-  Offline reload reached the canvas on the preceding local export; the final worker version passed offline-cache
-  fallback and cache-write failure simulations.
+- The r4 candidate service worker precached the full runtime and passed first-install/repeat/online-reload tests.
+  Offline reload reached the canvas on the preceding local export; r4 passed offline-cache fallback and
+  cache-write failure simulations. Install fetches bypass same-URL host HTTP caches with a version query, and
+  browser checks confirmed the cache contains the current 4,363-byte shell and 81,904-byte PCK.
 - Exported shell keeps a 540 x 960 canvas in a centered, aspect-preserving desktop/mobile frame; measured at
   1366 x 768, 1920 x 1080, 1280 x 800, and 390 x 844.
 - Service-worker response cloning, online reload, repeat visit, offline fallback, and cache-write failure isolation
   passed local exported-build/browser checks; offline page reload was tested on the preceding local export.
 - Web export exclusions keep generated deployment/export folders out of the game PCK; the final candidate loads
   and runs without those packaging artifacts.
-- Public hosting, public MIME headers, and iPhone Safari: not tested.
+- Public WASM and PCK MIME types and lengths were checked. Public testing found the deployed r3 worker cached stale
+  same-URL HTML/PCK; the locally verified r4 follow-up must be pushed and verified publicly. iPhone Safari is not
+  tested.
 
 See [GAMEPLAY_QA_REPORT.md](./GAMEPLAY_QA_REPORT.md) and [FINAL_KNOWN_ISSUES.md](./FINAL_KNOWN_ISSUES.md) for scope
 and remaining release blockers.

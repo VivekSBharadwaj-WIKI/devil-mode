@@ -14,8 +14,8 @@
   service worker precached the runtime; offline reload reached the canvas on the preceding local export.
 - The candidate export also passed service-worker cache failure isolation and responsive-frame checks across
   desktop dimensions (1280 x 800, 1366 x 768, and 1920 x 1080) plus a 390 x 844 mobile-sized viewport.
-- The repository and Pages site exist, but this candidate has not yet been pushed. The public site still needs
-  verification against this candidate after the Pages deployment completes.
+- Commit `9ea1f2e` deployed successfully, but public testing found the r3 worker serving stale cached HTML/PCK.
+  The r4 cache-busting fix passed local installation checks and still needs deployment and public verification.
 - No physical iPhone/Safari test was performed.
 - Devil Mode gameplay, the progression unlock route, and broader device/game QA remain incomplete.
 - Audio playback is absent. Ads, purchases, and payment processing are not integrated.

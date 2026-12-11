@@ -16,17 +16,19 @@
   fallback for same-origin assets. Local offline startup was verified.
 - Fixed service-worker response cloning by cloning the successful network response before returning it; cache-write
   failures are logged without disrupting the game response. First install, repeat visit, and online reload passed
-  on the final candidate; offline reload passed on the preceding local export, and the final worker's offline-cache
-  fallback and cache-write failure isolation were simulated.
+  on r4; offline reload passed on the preceding local export, and r4's offline-cache fallback and cache-write
+  failure isolation were simulated.
 - Fixed desktop canvas clipping by keeping the logical 540 x 960 canvas inside a centered, aspect-preserving frame.
   Checked 1366 x 768, 1920 x 1080, 1280 x 800, and 390 x 844 browser viewports.
+- Public testing identified stale same-URL HTML/PCK in the previous worker cache under GitHub Pages' 10-minute
+  HTTP caching. The worker now fetches install assets with a cache-version query before caching canonical URLs.
 - Added script-load and save numeric round-trip checks to the core test script.
 - Excluded generated Web deployment packages from the next export's PCK; the clean candidate was re-exported and
   verified to load and reach gameplay.
 
 ## Known limitations
 
-- Not published or verified on a public host.
+- The cache-busted r4 worker is locally verified but still needs to be pushed and validated against the public site.
 - No physical iPhone/Safari testing.
 - No game audio, advertising provider, Web purchase provider, or payment processing.
 - Devil Mode and the full progression/unlock route have not been fully QA-tested.

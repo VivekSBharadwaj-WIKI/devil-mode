@@ -21,10 +21,10 @@
 - [x] WASM is a normal file under 100 MiB (not an LFS pointer).
 - [x] Existing `VivekSBharadwaj-WIKI/devil-mode` repository is configured as `origin`; remote `main` matches the
   prior local release commit.
-- [ ] Push the tested `main` candidate and confirm GitHub Pages uses `main` / `/(root)`.
-- [ ] Verify deployment status and record the actual public URL.
-- [ ] Verify the live WASM MIME type, PCK, JavaScript, manifest, and all resource responses.
-- [ ] Verify cache/update behavior on the public host and from a project-site subpath.
+- [x] Push the initial tested candidate; Pages workflow succeeded for commit `9ea1f2e`.
+- [x] Confirm the public URL and live WASM/PCK MIME types and lengths.
+- [ ] Push the locally verified r4 cache-busted worker and verify Pages uses `main` / `/(root)`.
+- [ ] Verify updated public assets, cache/update behavior, and project-subpath loading.
 
 ## Game and devices
 

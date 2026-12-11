@@ -1,4 +1,4 @@
-const CACHE = "devil-mode-cache-fe5cebc59075-da140f548a09-r3";
+const CACHE = "devil-mode-cache-fe5cebc59075-da140f548a09-r4";
 const CORE = [
 	"./",
 	"./index.js",
@@ -13,11 +13,18 @@ const CORE = [
 ];
 
 self.addEventListener("install", event => {
-	event.waitUntil(
-		caches.open(CACHE)
-			.then(cache => cache.addAll(CORE))
-			.then(() => self.skipWaiting())
-	);
+	event.waitUntil((async () => {
+		const cache = await caches.open(CACHE);
+		await Promise.all(CORE.map(async resource => {
+			const url = new URL(resource, self.registration.scope);
+			const updateUrl = new URL(url);
+			updateUrl.searchParams.set("_devil_mode_cache", CACHE);
+			const response = await fetch(new Request(updateUrl, {cache: "reload"}));
+			if (!response.ok) throw new Error(`Failed to precache ${url.pathname}: ${response.status}`);
+			await cache.put(new Request(url), response);
+		}));
+		await self.skipWaiting();
+	})());
 });
 
 self.addEventListener("activate", event => {

@@ -23,16 +23,17 @@ Game resource URLs and the service worker are relative, so a repository project-
 
 ## Cache and updates
 
-`sw.js` uses `devil-mode-cache-fe5cebc59075-da140f548a09-r3`, based on the release WASM/PCK SHA-256 prefixes and a
+`sw.js` uses `devil-mode-cache-fe5cebc59075-da140f548a09-r4`, based on the release WASM/PCK SHA-256 prefixes and a
 cache revision. On install it precaches the shell, JavaScript, WASM, PCK, worklet, icons, manifest, and privacy
 notice. Same-origin requests use a cache-first strategy; successful misses are cached for later offline use. The
 network response is cloned before being returned to the game, and cache-write failures do not block that response.
-A new export gets a new cache key; activation removes only earlier `devil-mode-cache-*` caches. Unrelated caches on
-the shared origin are preserved.
+Install fetches use a versioned query and `cache: "reload"` to avoid stale same-URL responses from the host, then
+store each response under its canonical URL. A new export gets a new cache key; activation removes only earlier
+`devil-mode-cache-*` caches. Unrelated caches on the shared origin are preserved.
 
-First install, repeat visit, and online reload were verified on the final local candidate. Offline reload was verified
-on the preceding local export; the final cache version also passed an offline-cache fallback simulation and a
-failed-cache-write simulation. Physical iPhone offline behavior has not been tested.
+First install, repeat visit, and online reload were verified on the local r4 candidate. Offline reload was verified
+on the preceding local export; r4 also passed offline-cache fallback and failed-cache-write simulations. Physical
+iPhone offline behavior has not been tested.
 
 For each new export, compute new WASM and PCK SHA-256 prefixes and update the cache constant in `sw.js`. Increment
 the revision when changing cache behavior without changing either binary. The shell requests service-worker updates
@@ -55,8 +56,8 @@ been performed.
 - Use Safari Share > Add to Home Screen to install.
 - Offline mode requires a successful first online load and sufficient device storage.
 
-The public URL currently hosts the previously pushed commit; verify the new build only after its Pages workflow
-finishes. Physical iPhone Safari testing is still pending.
+Commit `9ea1f2e` is live, but public testing found its r3 worker cached stale HTML/PCK. The r4 cache-busted worker is
+locally verified and awaits deployment/public validation. Physical iPhone Safari testing is still pending.
 
 ## Audit documents
 

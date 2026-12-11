@@ -18,9 +18,11 @@ This is not a public-host or physical iPhone test.
 - With the browser network explicitly offline, a page reload loaded the game shell and reached the WebGL canvas
   from Cache Storage without console errors or failed requests. This is a local desktop-browser test, not an iPhone
   Safari test.
-- Service-worker first install, repeat visit, and online reload completed on the final exported candidate. Offline
-  reload reached the canvas on the preceding local export; the final worker version passed offline-cache fallback
-  and cache-write failure simulations.
+- Service-worker first install, repeat visit, and online reload completed on the r4 exported candidate. Offline
+  reload reached the canvas on the preceding local export; r4 passed offline-cache fallback and cache-write failure
+  simulations. Public testing found the r3 worker cached stale same-URL files from the host's 10-minute HTTP cache;
+  r4 precaching uses versioned query URLs and stores responses under canonical URLs. The local r4 cache contained
+  the current 4,363-byte shell and 81,904-byte PCK under canonical, query-free cache keys.
 - Desktop frame/canvas measurements matched at 1366 x 768 (432 x 768), 1920 x 1080 (607.5 x 1080), and
   1280 x 800 (450 x 800). The Normal Mode menu and gameplay rendered at 1280 x 800; gameplay was also reached at
   1366 x 768 and 1920 x 1080. The 390 x 844 viewport retained a centered 9:16 frame and reached gameplay.
@@ -38,8 +40,9 @@ This is not a public-host or physical iPhone test.
   device testing.
 - No actual audio assets or playback functions exist in this build; audio behavior could not be validated.
 - Extended offline gameplay and physical iPhone Safari offline behavior were not tested.
-- The new candidate has not yet been deployed. Public resource delivery, MIME types, service-worker updates, and
-  public-host errors remain unverified for this build.
+- Public root and assets return HTTP 200; WASM is `application/wasm`, and PCK is `application/octet-stream`.
+  The r3 deployment served the old HTML/PCK from its stale worker cache. The locally verified r4 worker fix still
+  requires another deployment and repeat public gameplay/cache tests.
 
 The first audit pass found a save deserialization bug and a broken Play Again action. Both were fixed, rebuilt, and
 retested locally. This report does not certify full gameplay QA.

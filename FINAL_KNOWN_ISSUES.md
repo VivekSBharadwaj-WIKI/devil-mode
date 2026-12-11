@@ -4,9 +4,8 @@
 
 ## Release blockers
 
-1. **Candidate deployment pending.** The existing GitHub repository and Pages site currently serve the prior
-   commit. This candidate still needs to be pushed, deployed, and checked at the public URL, including live MIME,
-   cache-update, and resource responses.
+1. **Public cache update pending.** Pages deployed commit `9ea1f2e`, but its r3 service worker cached stale HTML/PCK.
+   The r4 cache-busting worker is locally verified but still needs to be pushed and tested at the public URL.
 2. **No physical Safari validation.** The game was locally tested in an integrated browser at 390 x 844. Godot's
    WebGL 2 compatibility and Safari-specific behavior still require testing on the supported iPhone/iOS matrix.
 3. **No implemented audio.** `AudioManager` sound methods are stubs and there are no audio files. The web interaction
