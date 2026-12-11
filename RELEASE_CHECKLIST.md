@@ -7,6 +7,8 @@
 - [x] WASM/PCK sizes and SHA-256 recorded in `RELEASE_BUILD_REPORT.md`.
 - [x] Core tests and headless parse passed.
 - [x] Package resource references and project-subpath-relative paths checked.
+- [x] Service-worker installation cache contains the runtime JS, WASM, PCK, worklet, shell, icons, manifest, and privacy notice.
+- [x] Offline page navigation and game startup from the populated cache tested locally.
 - [x] Thread support disabled; no cross-origin isolation headers required.
 - [ ] Complete review of all Godot/runtime third-party license notices.
 
@@ -29,6 +31,7 @@
 - [ ] Devil Mode gameplay and unlock progression.
 - [ ] Full shop, daily reward, achievement, pause/revive, and long-run QA.
 - [ ] Physical iPhone Safari testing, including touch/drag, rotation, audio policy, storage, and Add to Home Screen.
+- [ ] Physical iPhone Safari offline behavior.
 - [ ] Public-host browser QA after publication.
 
 ## Product and legal

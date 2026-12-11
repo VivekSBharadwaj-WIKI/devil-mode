@@ -13,7 +13,7 @@ Godot 4.3 Web release template; thread support is disabled.
 | `index.icon.png` | 3,876 | 0.004 |
 | `index.apple-touch-icon.png` | 10,048 | 0.010 |
 | `manifest.webmanifest` | 403 | 0.0004 |
-| `sw.js` | 1,105 | 0.001 |
+| `sw.js` | 1,538 | 0.001 |
 | `.nojekyll` | 0 | 0 |
 
 SHA-256:

@@ -11,7 +11,12 @@
 - Play Again was tested after the restart fix and started a new run instead of returning to the main menu.
 - Daily reward currency and integer fields were stored in the browser's `/userfs` IndexedDB and survived a page reload.
 - A synthetic CDP touch sequence was dispatched while playing and moved the player. This only checks browser touch-event handling.
-- The current versioned service-worker cache was installed and the shell loaded from the project root.
+- The versioned service-worker cache was installed and Cache Storage contained the shell, JavaScript, full WASM/PCK,
+  worklet, icons, manifest, and privacy notice. The worker now serves cached same-origin files before attempting
+  network access.
+- With the browser network explicitly offline, a page reload loaded the game shell and reached the WebGL canvas
+  from Cache Storage without console errors or failed requests. This is a local desktop-browser test, not an iPhone
+  Safari test.
 - The in-game privacy menu opened `PLAYER_PRIVACY_NOTICE.md` on the same origin.
 
 ## Not tested or incomplete
@@ -24,6 +29,7 @@
 - No real iPhone, iPad, or Safari session was available. Synthetic touch and a 390 x 844 viewport do not replace
   device testing.
 - No actual audio assets or playback functions exist in this build; audio behavior could not be validated.
+- Extended offline gameplay and physical iPhone Safari offline behavior were not tested.
 - No live GitHub Pages deployment exists, so public resource delivery, MIME types, service-worker updates, and
   public-host errors remain unverified.
 

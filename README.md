@@ -22,8 +22,13 @@ Game resource URLs and the service worker are relative, so a repository project-
 ## Cache and updates
 
 `sw.js` uses `devil-mode-cache-fe5cebc59075-846855c6d8b3`, based on the release WASM and PCK SHA-256 prefixes.
-It requests network updates first, caches successful same-origin resources as an offline fallback, and removes only
-earlier `devil-mode-cache-*` caches on activation. It does not erase unrelated caches on the shared origin.
+On install it precaches the shell, JavaScript, WASM, PCK, worklet, icons, manifest, and privacy notice. Same-origin
+requests use a cache-first strategy; successful misses are cached for later offline use. A new export with updated
+WASM/PCK hashes gets a new cache, and activation removes only earlier `devil-mode-cache-*` caches. Unrelated caches
+on the shared origin are preserved.
+
+Offline cache population and an offline page/game startup were verified in the local browser. Physical iPhone
+offline behavior has not been tested.
 
 For each new export, compute new WASM and PCK SHA-256 prefixes and update the cache constant in `sw.js`. The shell requests
 service-worker updates with `updateViaCache: "none"` and calls `registration.update()`.

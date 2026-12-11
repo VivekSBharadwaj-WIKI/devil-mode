@@ -1,5 +1,16 @@
 const CACHE = "devil-mode-cache-fe5cebc59075-846855c6d8b3";
-const CORE = ["./", "./manifest.webmanifest", "./index.icon.png", "./index.apple-touch-icon.png"];
+const CORE = [
+	"./",
+	"./index.js",
+	"./index.wasm",
+	"./index.pck",
+	"./index.audio.worklet.js",
+	"./index.png",
+	"./manifest.webmanifest",
+	"./index.icon.png",
+	"./index.apple-touch-icon.png",
+	"./PLAYER_PRIVACY_NOTICE.md",
+];
 
 self.addEventListener("install", event => {
 	event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
@@ -18,16 +29,23 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
 	if (event.request.method !== "GET") return;
-	event.respondWith(
-		fetch(new Request(event.request, {cache: "no-cache"})).then(response => {
-			if (response.ok && new URL(event.request.url).origin === self.location.origin) {
-				caches.open(CACHE)
-					.then(cache => cache.put(event.request, response.clone()))
-					.catch(() => {});
-			}
-			return response;
-		}).catch(() => {
-			return caches.match(event.request).then(cached => cached || Response.error());
-		})
+	const request = event.request;
+	if (new URL(request.url).origin !== self.location.origin) return;
+
+	const responsePromise = caches.open(CACHE).then(cache =>
+		cache.match(request).then(cached => cached
+			? {response: cached, fromCache: true}
+			: fetch(new Request(request, {cache: "no-cache"})).then(response =>
+				({response, fromCache: false})
+			)
+		)
 	);
+	event.respondWith(responsePromise.then(result => result.response));
+	event.waitUntil(responsePromise.then(result => {
+		if (!result.fromCache && result.response.ok) {
+			return caches.open(CACHE).then(cache =>
+				cache.put(request, result.response.clone())
+			);
+		}
+	}).catch(error => console.warn("DEVIL MODE cache update failed:", error)));
 });

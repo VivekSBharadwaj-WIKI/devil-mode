@@ -29,6 +29,7 @@ used.
 - Core test script: passed, including compilation of all 15 project scripts and integer/float save round-trip checks.
 - Headless release export: passed.
 - Local HTTP browser load and normal-mode runtime smoke test: passed without console, page, or request failures.
+- Service worker precached the full runtime, and offline page reload reached the WebGL canvas in local browser testing.
 - Public hosting, public MIME headers, and iPhone Safari: not tested.
 
 See [GAMEPLAY_QA_REPORT.md](./GAMEPLAY_QA_REPORT.md) and [FINAL_KNOWN_ISSUES.md](./FINAL_KNOWN_ISSUES.md) for scope

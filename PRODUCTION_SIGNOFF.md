@@ -10,7 +10,8 @@
 ## Evidence
 
 - The local package builds and passes headless parse/core checks. A local browser at 390 x 844 loads WebGL 2 and
-  completed targeted Normal Mode/game-over/restart and save-reload checks without observed browser errors.
+  completed targeted Normal Mode/game-over/restart and save-reload checks without observed browser errors. The
+  service worker precached the runtime and a local offline reload reached the game canvas.
 - The package has not been published. There is no GitHub repository URL, Pages deployment status, or public URL to
   test.
 - No physical iPhone/Safari test was performed.

@@ -9,8 +9,10 @@
   game-server communication in this Web build.
 - Progress, currency, achievements, settings, and other save fields are stored locally by Godot in the browser's
   `user://` storage (IndexedDB-backed on the Web). The save is not uploaded by the game.
-- The game shell registers a service worker and caches same-origin game files to support offline loading after a
-  successful first load. This requires browser storage and can be removed by clearing site data or browser eviction.
+- The game shell registers a service worker and stores the game shell, JavaScript, WebAssembly, game data, and other
+  same-origin release files in browser cache storage during installation. Offline launch was verified in a local
+  desktop browser after cache population; iPhone Safari offline behavior has not been tested. Cache storage consumes
+  device space and can be removed by clearing site data or browser eviction.
 - The game does not set a gameplay account cookie. Browser/platform storage behavior and retention vary; private
   browsing may not preserve saves.
 

@@ -17,6 +17,10 @@
 - Normal Mode gameplay, game-over, the corrected Play Again flow, and a daily reward save surviving reload were
   exercised locally. These are local automated-browser checks, not public-host or physical-device tests.
 - The in-game privacy menu successfully opened the packaged privacy notice on the same origin.
+- Service-worker installation populated Cache Storage with the full same-origin runtime (including 35,376,909-byte
+  WASM and 145,920-byte PCK). With the browser network explicitly offline, reloading the page loaded the game shell
+  and reached the WebGL canvas without console errors or failed requests. This was a local desktop-browser test;
+  offline behavior on iPhone Safari remains unverified.
 
 ## Not verified
 
