@@ -1,4 +1,4 @@
-const CACHE = "devil-mode-cache-fe5cebc59075-0dfb21cad7dc-r5";
+const CACHE = "devil-mode-cache-fe5cebc59075-6014521f41e3-r6";
 const CORE = [
 	"./",
 	"./index.js",
