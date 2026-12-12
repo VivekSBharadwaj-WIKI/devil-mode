@@ -15,8 +15,8 @@
 		#shell {
 			position:relative;
 			flex:none;
-			width:min(720px,100vw,56.25vh);
-			height:min(1280px,100vh,177.7778vw);
+			width:min(720px,calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),56.25vh);
+			height:min(1280px,calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),177.7778vw);
 			background:#090107;
 			overflow:hidden;
 		}
@@ -32,7 +32,7 @@
 		@media (orientation:landscape) and (max-height:600px) { #orientation { display:flex; } }
 		@media (prefers-reduced-motion:reduce) { .bar i { animation:none; width:70%; } }
 		@supports (height:100dvh) {
-			#shell { width:min(720px,100dvw,56.25dvh); height:min(1280px,100dvh,177.7778dvw); }
+			#shell { width:min(720px,calc(100dvw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),56.25dvh); height:min(1280px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),177.7778dvw); }
 		}
 	</style>
 	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -53,7 +53,7 @@
 	<script>
 		const loading = document.getElementById("loading");
 		const status = document.getElementById("status");
-		const engineConfig = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":81904,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+		const engineConfig = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":522832,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 		engineConfig.ensureCrossOriginIsolationHeaders = false;
 		const engine = new Engine(engineConfig);
 		function setStatus(text, progress) {
